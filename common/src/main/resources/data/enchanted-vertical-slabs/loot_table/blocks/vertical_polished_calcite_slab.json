@@ -1,0 +1,33 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+	  {
+		"rolls": 1.0,
+		"bonus_rolls": 0.0,
+		"entries": [
+		  {
+			"type": "minecraft:item",
+			"modifier": [
+			  {
+				"type": "minecraft:set_count",
+				"conditions": {
+					"type": "minecraft:match_block",
+					"blocks": "enchanted-vertical-slabs:vertical_polished_calcite_slab",
+					"properties": {
+					  "single_slab": "false"
+					}
+
+				},
+				"count": 2.0,
+				"add": false
+			  },
+			  {
+				"type": "minecraft:explosion_decay"
+			  }
+			],
+			"name": "enchanted-vertical-slabs:vertical_polished_calcite_slab"
+		  }
+		]
+	  }
+	]
+  }

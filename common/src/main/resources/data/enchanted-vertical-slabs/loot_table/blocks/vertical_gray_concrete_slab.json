@@ -12,7 +12,7 @@
               "function": "minecraft:set_count",
               "conditions": [
                 {
-                  "condition": "minecraft:block_state_property",
+                  "type": "minecraft:match_block",
                   "block": "enchanted-vertical-slabs:vertical_gray_concrete_slab",
                   "properties": {
                     "single_slab": "false"
@@ -23,7 +23,7 @@
               "add": false
             },
             {
-              "function": "minecraft:explosion_decay"
+              "type": "minecraft:explosion_decay"
             }
           ],
           "name": "enchanted-vertical-slabs:vertical_gray_concrete_slab"

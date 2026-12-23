@@ -7,23 +7,22 @@
 		"entries": [
 		  {
 			"type": "minecraft:item",
-			"functions": [
+			"modifier": [
 			  {
-				"function": "minecraft:set_count",
-				"conditions": [
-				  {
-					"condition": "minecraft:block_state_property",
-					"block": "enchanted-vertical-slabs:vertical_brick_slab",
+				"type": "minecraft:set_count",
+				"conditions": {
+					"type": "minecraft:match_block",
+					"blocks": "enchanted-vertical-slabs:vertical_brick_slab",
 					"properties": {
 					  "single_slab": "false"
 					}
-				  }
-				],
+
+				},
 				"count": 2.0,
 				"add": false
 			  },
 			  {
-				"function": "minecraft:explosion_decay"
+				"type": "minecraft:explosion_decay"
 			  }
 			],
 			"name": "enchanted-vertical-slabs:vertical_brick_slab"
