@@ -1,0 +1,11 @@
+{
+    "parent": "enchanted-vertical-slabs:block/vertical_slab",
+    "textures": {
+        "up": "enchanted-vertical-slabs:block/polished_calcite_slab_top_ns",
+        "north": "minecraft:block/polished_calcite",
+        "east": "enchanted-vertical-slabs:block/polished_calcite_slab_side",
+        "south": "minecraft:block/polished_calcite",
+        "west": "enchanted-vertical-slabs:block/polished_calcite_slab_side",
+        "down": "enchanted-vertical-slabs:block/polished_calcite_slab_top_ns"
+    }
+}
