@@ -111,5 +111,11 @@
     "block.enchanted-vertical-slabs.vertical_brown_concrete_slab": "Vertical Brown Concrete Slab",
     "block.enchanted-vertical-slabs.vertical_green_concrete_slab": "Vertical Green Concrete Slab",
     "block.enchanted-vertical-slabs.vertical_red_concrete_slab": "Vertical Red Concrete Slab",
-    "block.enchanted-vertical-slabs.vertical_black_concrete_slab": "Vertical Black Concrete Slab"
+    "block.enchanted-vertical-slabs.vertical_black_concrete_slab": "Vertical Black Concrete Slab",
+
+    "block.enchanted-vertical-slabs.vertical_packed_ice_brick_slab": "Vertical Packed Ice Brick Slab",
+    "block.enchanted-vertical-slabs.vertical_snow_brick_slab": "Vertical Snow Brick Slab",
+    "block.enchanted-vertical-slabs.vertical_calcite_slab": "Vertical Calcite Slab",
+    "block.enchanted-vertical-slabs.vertical_polished_calcite_slab": "Vertical Polished Calcite Slab",
+    "block.enchanted-vertical-slabs.vertical_polished_calcite_brick_slab": "Vertical Polished Calcite Brick Slab"
 }
