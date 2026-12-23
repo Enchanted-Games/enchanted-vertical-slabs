@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -19,15 +18,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 public class VerticalSlabBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
     public static final BooleanProperty SINGLE = BooleanProperty.create("single_slab");
@@ -46,7 +44,7 @@ public class VerticalSlabBlock extends HorizontalDirectionalBlock implements Sim
     }
 
     @Override
-    public @NotNull VoxelShape getShape(BlockState state, @NotNull BlockGetter view, @NotNull BlockPos pos, @NotNull CollisionContext ctx) {
+    public @NonNull VoxelShape getShape(BlockState state, @NonNull BlockGetter view, @NonNull BlockPos pos, @NonNull CollisionContext ctx) {
         if( !state.getValue(SINGLE) ) {
             return Shapes.block();
         }
@@ -60,7 +58,7 @@ public class VerticalSlabBlock extends HorizontalDirectionalBlock implements Sim
     }
 
     @Override
-    public boolean useShapeForLightOcclusion(@NotNull BlockState state) {
+    public boolean useShapeForLightOcclusion(@NonNull BlockState state) {
         return true;
     }
 
@@ -77,18 +75,13 @@ public class VerticalSlabBlock extends HorizontalDirectionalBlock implements Sim
         double hitposZ = context.getClickLocation().z - (double)context.getClickedPos().getZ();
 
         Direction facingDirection = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
-        switch (facingDirection) {
-            case Direction.NORTH:
-                return hitposZ >= 0.5;
-            case Direction.EAST:
-                return hitposX <= 0.5;
-            case Direction.SOUTH:
-                return hitposZ <= 0.5;
-            case Direction.WEST:
-                return hitposX >= 0.5;
-            default:
-                return false;
-        }
+        return switch (facingDirection) {
+            case Direction.NORTH -> hitposZ >= 0.5;
+            case Direction.EAST -> hitposX <= 0.5;
+            case Direction.SOUTH -> hitposZ <= 0.5;
+            case Direction.WEST -> hitposX >= 0.5;
+            default -> false;
+        };
     }
 
     @Override
@@ -111,31 +104,31 @@ public class VerticalSlabBlock extends HorizontalDirectionalBlock implements Sim
     }
 
     @Override
-    public @NotNull FluidState getFluidState(BlockState state) {
+    public @NonNull FluidState getFluidState(BlockState state) {
         if (state.getValue(BlockStateProperties.WATERLOGGED)) {
-            return Fluids.WATER.getSource(false);
+            return Fluids.WATER.getSource();
         }
         return state.getFluidState();
     }
     
     @Override
-    public boolean placeLiquid(@NotNull LevelAccessor world, @NotNull BlockPos pos, BlockState state, @NotNull FluidState fluidState) {
-        if ( state.getValue(SINGLE) ) {
+    public boolean placeLiquid(@NonNull LevelAccessor world, @NonNull BlockPos pos, BlockState state, @NonNull FluidState fluidState) {
+        if (state.getValue(SINGLE)) {
             return SimpleWaterloggedBlock.super.placeLiquid(world, pos, state, fluidState);
         }
         return false;
     }
 
     @Override
-    public boolean canPlaceLiquid(@Nullable LivingEntity p_393688_, BlockGetter p_56301_, BlockPos blockPos, BlockState blockState, Fluid fluid) {
-        if (blockState.getValue(SINGLE) ) {
-            return SimpleWaterloggedBlock.super.canPlaceLiquid(p_393688_, p_56301_, blockPos, blockState, fluid);
+    public boolean canPlaceLiquid(@Nullable LivingEntity user, @NonNull BlockGetter level, @NonNull BlockPos pos, BlockState state, @NonNull FluidState fluidState) {
+        if (state.getValue(SINGLE)) {
+            return SimpleWaterloggedBlock.super.canPlaceLiquid(user, level, pos, state, fluidState);
         }
         return false;
     }
 
     @Override
-    protected @NotNull BlockState updateShape(BlockState blockState, @NotNull LevelReader levelReader, @NotNull ScheduledTickAccess scheduledTickAccess, @NotNull BlockPos pos, @NotNull Direction direction, @NotNull BlockPos pos2, @NotNull BlockState blockState2, @NotNull RandomSource randomSource) {
+    protected @NonNull BlockState updateShape(BlockState blockState, @NonNull LevelReader levelReader, @NonNull ScheduledTickAccess scheduledTickAccess, @NonNull BlockPos pos, @NonNull Direction direction, @NonNull BlockPos pos2, @NonNull BlockState blockState2, @NonNull RandomSource randomSource) {
         if (blockState.getValue(BlockStateProperties.WATERLOGGED)) {
             scheduledTickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(levelReader));
         }
@@ -143,7 +136,7 @@ public class VerticalSlabBlock extends HorizontalDirectionalBlock implements Sim
     }
     
     @Override
-    protected boolean isPathfindable(BlockState state, @NotNull PathComputationType type) {
+    protected boolean isPathfindable(BlockState state, @NonNull PathComputationType type) {
         return !state.getValue(SINGLE);
     }
 }
