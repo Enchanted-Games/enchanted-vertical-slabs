@@ -122,6 +122,12 @@ public class VerticalSlabBlocks {
     public static final BlockAndItemContainer VERTICAL_RED_CONCRETE_SLAB = registerVerticalSlab(VerticalSlabIds.VERTICAL_RED_CONCRETE_SLAB, Blocks.CONCRETE_SLAB.pick(DyeColor.RED).properties());
     public static final BlockAndItemContainer VERTICAL_BLACK_CONCRETE_SLAB = registerVerticalSlab(VerticalSlabIds.VERTICAL_BLACK_CONCRETE_SLAB, Blocks.CONCRETE_SLAB.pick(DyeColor.BLACK).properties());
 
+    public static final BlockAndItemContainer VERTICAL_PACKED_ICE_BRICK_SLAB = registerVerticalSlab(VerticalSlabIds.VERTICAL_PACKED_ICE_BRICK_SLAB, Blocks.PACKED_ICE_BRICK_SLAB.properties());
+    public static final BlockAndItemContainer VERTICAL_SNOW_BRICK_SLAB = registerVerticalSlab(VerticalSlabIds.VERTICAL_SNOW_BRICK_SLAB, Blocks.SNOW_BRICK_SLAB.properties());
+    public static final BlockAndItemContainer VERTICAL_CALCITE_SLAB = registerVerticalSlab(VerticalSlabIds.VERTICAL_CALCITE_SLAB, Blocks.CALCITE_SLAB.properties());
+    public static final BlockAndItemContainer VERTICAL_POLISHED_CALCITE_SLAB = registerVerticalSlab(VerticalSlabIds.VERTICAL_POLISHED_CALCITE_SLAB, Blocks.POLISHED_CALCITE_SLAB.properties());
+    public static final BlockAndItemContainer VERTICAL_POLISHED_CALCITE_BRICK_SLAB = registerVerticalSlab(VerticalSlabIds.VERTICAL_POLISHED_CALCITE_BRICK_SLAB, Blocks.POLISHED_CALCITE_BRICK_SLAB.properties());
+
     /**
      * Load the class to register blocks
      */

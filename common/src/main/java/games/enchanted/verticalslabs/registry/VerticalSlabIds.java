@@ -119,6 +119,12 @@ public class VerticalSlabIds {
     public static final BlockItemId VERTICAL_RED_CONCRETE_SLAB = create("vertical_red_concrete_slab");
     public static final BlockItemId VERTICAL_BLACK_CONCRETE_SLAB = create("vertical_black_concrete_slab");
 
+    public static final BlockItemId VERTICAL_PACKED_ICE_BRICK_SLAB = create("vertical_packed_ice_brick_slab");
+    public static final BlockItemId VERTICAL_SNOW_BRICK_SLAB = create("vertical_snow_brick_slab");
+    public static final BlockItemId VERTICAL_CALCITE_SLAB = create("vertical_calcite_slab");
+    public static final BlockItemId VERTICAL_POLISHED_CALCITE_SLAB = create("vertical_polished_calcite_slab");
+    public static final BlockItemId VERTICAL_POLISHED_CALCITE_BRICK_SLAB = create("vertical_polished_calcite_brick_slab");
+
     private static BlockItemId create(String id) {
         Identifier identifier = Identifier.fromNamespaceAndPath(EnchantedVerticalSlabsConstants.MOD_ID, id);
         return BlockItemId.create(identifier, identifier);

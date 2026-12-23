@@ -118,6 +118,11 @@ public class ModCreativeTabs {
 			new ModCreativeTabEntry(VerticalSlabBlocks.VERTICAL_GREEN_CONCRETE_SLAB.blockItem(), coloredBlocksTab, Blocks.CONCRETE_SLAB.pick(DyeColor.GREEN).asItem(), ModCreativeTab.INSERT_AFTER_RELATED),
 			new ModCreativeTabEntry(VerticalSlabBlocks.VERTICAL_RED_CONCRETE_SLAB.blockItem(), coloredBlocksTab, Blocks.CONCRETE_SLAB.pick(DyeColor.RED).asItem(), ModCreativeTab.INSERT_AFTER_RELATED),
 			new ModCreativeTabEntry(VerticalSlabBlocks.VERTICAL_BLACK_CONCRETE_SLAB.blockItem(), coloredBlocksTab, Blocks.CONCRETE_SLAB.pick(DyeColor.BLACK).asItem(), ModCreativeTab.INSERT_AFTER_RELATED),
+			new ModCreativeTabEntry(VerticalSlabBlocks.VERTICAL_PACKED_ICE_BRICK_SLAB.blockItem(), buildingBlocksTab, Blocks.PACKED_ICE_BRICK_SLAB.asItem(), ModCreativeTab.INSERT_AFTER_RELATED),
+			new ModCreativeTabEntry(VerticalSlabBlocks.VERTICAL_SNOW_BRICK_SLAB.blockItem(), buildingBlocksTab, Blocks.SNOW_BRICK_SLAB.asItem(), ModCreativeTab.INSERT_AFTER_RELATED),
+			new ModCreativeTabEntry(VerticalSlabBlocks.VERTICAL_CALCITE_SLAB.blockItem(), buildingBlocksTab, Blocks.CALCITE_SLAB.asItem(), ModCreativeTab.INSERT_AFTER_RELATED),
+			new ModCreativeTabEntry(VerticalSlabBlocks.VERTICAL_POLISHED_CALCITE_SLAB.blockItem(), buildingBlocksTab, Blocks.POLISHED_CALCITE_SLAB.asItem(), ModCreativeTab.INSERT_AFTER_RELATED),
+			new ModCreativeTabEntry(VerticalSlabBlocks.VERTICAL_POLISHED_CALCITE_BRICK_SLAB.blockItem(), buildingBlocksTab, Blocks.POLISHED_CALCITE_BRICK_SLAB.asItem(), ModCreativeTab.INSERT_AFTER_RELATED),
         }
     );
 
